@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>iPad Calculator</title>
+
+<style>
+body {
+background-color: purple;
+font-family: Arial;
+text-align: center;
+margin-top: 50px;
+}
+
+#calculator {
+background-color: white;
+padding: 30px;
+width: 300px;
+margin: auto;
+border-radius: 15px;
+}
+
+#screen {
+width: 260px;
+height: 60px;
+font-size: 28px;
+text-align: right;
+margin-bottom: 15px;
+padding-right: 10px;
+}
+
+button {
+width: 65px;
+height: 60px;
+margin: 5px;
+background-color: green;
+color: white;
+border: none;
+font-size: 22px;
+border-radius: 10px;
+cursor: pointer;
+}
+
+#clear {
+background-color: red;
+width: 270px;
+}
+</style>
+</head>
+<body>
+
+<div id="calculator">
+
+<input type="text" id="screen" disabled>
+
+<br>
+
+<button onclick="addToScreen('7')">7</button>
+<button onclick="addToScreen('8')">8</button>
+<button onclick="addToScreen('9')">9</button>
+<button onclick="addToScreen('/')">/</button>
+
+<br>
+
+<button onclick="addToScreen('4')">4</button>
+<button onclick="addToScreen('5')">5</button>
+<button onclick="addToScreen('6')">6</button>
+<button onclick="addToScreen('*')">*</button>
+
+<br>
+
+<button onclick="addToScreen('1')">1</button>
+<button onclick="addToScreen('2')">2</button>
+<button onclick="addToScreen('3')">3</button>
+<button onclick="addToScreen('-')">-</button>
+
+<br>
+
+<button onclick="addToScreen('0')">0</button>
+<button onclick="addToScreen('.')">.</button>
+<button onclick="calculate()">=</button>
+<button onclick="addToScreen('+')">+</button>
+
+<br>
+
+<button id="clear" onclick="clearScreen()">C</button>
+
+</div>
+
+<script>
+function addToScreen(value) {
+document.getElementById("screen").value += value;
+}
+
+function calculate() {
+let expression = document.getElementById("screen").value;
+try {
+let result = eval(expression);
+document.getElementById("screen").value = result;
+} catch {
+document.getElementById("screen").value = "Error";
+}
+}
+
+function clearScreen() {
+document.getElementById("screen").value = "";
+}
+</script>
+
+</body>
+</html>
